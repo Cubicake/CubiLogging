@@ -17,7 +17,7 @@ public class Logger {
         return platformLogger;
     }
     /**
-     * Invoking this method will cause an error to be thrown.
+     * Invoking this method will cause an exception to be thrown.
      * @param throwable Used for the included stack trace. The message of the throwable will be used as the error message.
      * @param level The importance level of the message, from 1 to 10. This is used for filtering messages in the config, with 1 being the most important and 10 being the least important. For example, a message with level 3 will not be logged if the config is set to only log messages with level 2 or lower.
      * @param source For nested classes, the outer class should be first, and the innermost class last. May be left empty for obvious sources (init messages).
@@ -27,7 +27,7 @@ public class Logger {
     }
 
     /**
-     * @param throwable Used for the included stack trace. The message of the throwable will be used as the error message. It will not be thrown.
+     * @param throwable Used for the included stack trace. The message of the throwable will be used as the  message. It will not be thrown.
      * @param level The importance level of the message, from 1 to 10. This is used for filtering messages in the config, with 1 being the most important and 10 being the least important. For example, a message with level 3 will not be logged if the config is set to only log messages with level 2 or lower.
      * @param source For nested classes, the outer class should be first, and the innermost class last. May be left empty for obvious sources (init messages).
      */
@@ -61,11 +61,12 @@ public class Logger {
     }
 
     /**
-     * Logs an error message including stack trace and serves as an early return by throwing an error. Nothing called after this method will be executed. Calling this is preferred over directly throwing errors, as it allows for error muting via configuration.
+     * Logs an error message including stack trace and serves as an early return by throwing an exception. Nothing called after this method will be executed. 
+     * Calling this is preferred over directly throwing exceptions, as it allows for error muting via configuration.
      * @param throwable The throwable to log, used for the included stack trace. The message of the throwable will be used as the error message.
      * @param source For nested classes, the outer class should be first, and the innermost class last. May be left empty for obvious sources (init messages).
      * @throws RuntimeException An exemption is always thrown. On some platforms this may be the provided throwable.
-     * @throws CheckPreviousLogForError On platforms such as Paper,to prevent printing the stack trace twice.
+     * @throws CheckPreviousLogForError On platforms such as Paper, to prevent printing the stack trace twice.
      * **/
     public static void errorAndReturn(Throwable throwable, @Range(from = 1, to = 10) int level, Class<?>... source) throws RuntimeException {
         platformLogger.errorAndReturn(throwable, level, source);
