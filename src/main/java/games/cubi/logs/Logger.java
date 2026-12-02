@@ -36,12 +36,19 @@ public class Logger {
     }
 
     /**
-     * This should be used for testing only, and should be stripped out of production code. Logs a message at debug level, which is always visible
+     * This should be used for testing only, and is not visible in production code. Logs a message at debug level, which is always visible
      * @param message The message to log
      *
      */
     public static void debug(String message) {
         platformLogger.debug(message);
+    }
+
+    /**
+     * @return Whether debug logging is enabled, to avoid string concatenation overhead in production deployments.
+     */
+    public static boolean debug() {
+        return platformLogger.debug();
     }
     /**
      * @param throwable Used for the included stack trace. The message of the throwable will be used as the error message.
