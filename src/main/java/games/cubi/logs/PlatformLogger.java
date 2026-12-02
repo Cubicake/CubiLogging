@@ -42,6 +42,11 @@ public interface PlatformLogger {
      */
     void debug(String message);
 
+    /**
+     * @return whether debug logging is enabled, to avoid string concatenation on hot paths
+     */
+    boolean debug();
+
     void error(Throwable throwable, @Range(from = 1, to = 10) int level, Class<?>... source);
 
     void error(String message, Throwable throwable, @Range(from = 1, to = 10) int level, Class<?>... source);

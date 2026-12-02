@@ -23,6 +23,11 @@ public class FallbackLogger implements PlatformLogger {
     }
 
     @Override
+    public boolean debug() {
+        return true;
+    }
+
+    @Override
     public void error(Throwable throwable, @Range(from = 1, to = 10) int level, Class<?>... source) {
         error(PlatformLogger.processThrowable(throwable), level, source);
     }
